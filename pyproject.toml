@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "link-budget-lab"
+version = "0.1.0"
+description = "Satellite communications link-budget laboratory: geometry, antennas, C/N0, Eb/N0, margin, BER"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Muhammad Rivaldy Pratama" }]
+# Core calculations use only the standard library. matplotlib is needed
+# solely for the optional sweep plot output.
+dependencies = []
+
+[project.optional-dependencies]
+plot = ["matplotlib"]
+
+[project.scripts]
+link-budget = "link_budget.cli:main"
+
+[tool.setuptools]
+packages = ["link_budget"]
